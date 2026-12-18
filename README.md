@@ -1,5 +1,24 @@
-OpenConnect for Android
+OpenConnect for Android (FORK!)
 =======================
+
+> [!NOTE]
+> This is a fork of [ics-openconnect](https://gitlab.com/openconnect/ics-openconnect). I do not want to claim any ownership of pre-existing code that is not by myself.
+>
+> Here is the official (and more trustworthy) [F-Droid App link](https://f-droid.org/packages/net.openconnect_vpn.android) of the offical ic.
+>
+> This fork only adds a `flake.nix` as well as small patches in order to be able to build this project on NixOS,
+> as well as Quality-of-Live features (coming soon™︎).
+>
+> There are also instructions on how to configure the app for the Uni-Ulm VPN `vpn.uni-ulm.de` that you can look at in [UNI_ULM_MANUAL.md](UNI_ULM_MANUAL.md).
+
+> [!WARNING]
+> There are multiple unofficial Apps in the Play Store and on Github that not all disclose that they are a fork
+> and or that they are not the authors of the ics-openconnect of the OpenConnect VPN project.
+>
+> Some seem to have used LLMs to rewrite the UI and added Ads into the Interface without any other fixes or improvements.
+> This violates the GPLv2 LICENSE of the original ics-openconnect project, which i completly despise.
+> Please do not install any of the un-official ics-openconnect forks / clones without proper attribution,
+> especially ones trying to earn a profit from work that is not theirs, that was written and maintained by people in the interest of the greater good.
 
 [<img src="https://f-droid.org/badge/get-it-on.png"
     alt="Get it on F-Droid"
