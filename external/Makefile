@@ -1,4 +1,4 @@
-NDK := /opt/android-sdk-linux_x86/android-ndk-r27c
+NDK ?= /opt/android-sdk-linux_x86/android-ndk-r27c
 
 JAR_DIR := ../app/libs
 JNI_DIR := ../app/src/main/jniLibs
@@ -124,6 +124,7 @@ $(ARCH_OC_TARGETS) : %/libopenconnect.so :
 	rm -rf $*/openconnect
 	mkdir -p $*/openconnect
 	cp -a openconnect $*/
+	patch -d $*/openconnect -p1 -N -r - < "$(TOPDIR)/nixos_compatibility.patch"
 	ls -la $*/openconnect
 	$(MAKE) -C $*/openconnect/android sources
 	$(MAKE) -C $*/openconnect/android ARCH=$* NDK=$(NDK)

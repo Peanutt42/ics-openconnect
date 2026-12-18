@@ -1,0 +1,38 @@
+# These are patches to make it possible to compile the external dependencies on NixOS
+# where /bin/bash does not exist (-> /usr/bin/env bash), the android ndk is not in /opt/android-sdk-linux_x86/...
+# and where the PREFIX=...sysroot... is needed to find and use all required tools
+--- a/android/Makefile
++++ b/android/Makefile
+@@ -13,7 +13,7 @@
+ # Last tested with https://dl.google.com/android/repository/android-ndk-r21b-linux-x86_64.zip
+ 
+ 
+-NDK     := /opt/android-sdk-linux_x86/android-ndk-r27c
++NDK ?= /opt/android-sdk-linux_x86/android-ndk-r27c
+ ARCH    := x86_64
+ API_LEVEL := 23
+ 
+@@ -314,6 +314,7 @@
+ 
+ $(OC_SYSROOT)/lib/liblz4.a: $(OC_SYSROOT) $(LZ4_DIR)/Makefile
+ 	$(MAKE) -C $(LZ4_DIR)/lib \
++		PREFIX=$(OC_SYSROOT) \
+ 		LIBDIR=$(OC_SYSROOT)/lib \
+ 		INCLUDEDIR=$(OC_SYSROOT)/include \
+ 		CFLAGS="$(EXTRA_CFLAGS) $(LZ4_EXTRA_CFLAGS)" \
+--- a/android/fetch.sh
++++ b/android/fetch.sh
+@@ -1,4 +1,4 @@
+-#!/bin/bash
++#!/usr/bin/env bash
+ 
+ #
+ # OpenConnect (SSL + DTLS) VPN client
+--- a/android/install_symlink.sh
++++ b/android/install_symlink.sh
+@@ -1,4 +1,4 @@
+-#!/bin/bash
++#!/usr/bin/env bash
+ 
+ unset SRCS
+ unset DST

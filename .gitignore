@@ -23,3 +23,5 @@ x86_64/
 
 external/.openconnect-sources
 external/curl/
+
+.direnv
